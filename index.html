@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartService - Sistem cerdas penentuan waktu servis motor dan mobil menggunakan Fuzzy Logic">
+    <meta name="keywords" content="servis motor, servis mobil, fuzzy logic, perawatan kendaraan">
+    <meta name="author" content="SmartService">
+    
+    <!-- SEO -->
+    <title>SmartService - Sistem Penentuan Waktu Servis Kendaraan Otomatis</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔧</text></svg>">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">🔧</div>
+            <h1>SmartService</h1>
+            <p>Sistem Penentuan Waktu Servis Kendaraan Otomatis dengan Fuzzy Logic</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Input Form Card -->
+            <div class="card">
+                <h2 class="card-title">Data Kendaraan Anda</h2>
+                
+                <form id="serviceForm">
+                    <!-- Jarak Tempuh -->
+                    <div class="form-group">
+                        <label for="jarakTempuh">
+                            📏 Jarak Tempuh per Hari
+                        </label>
+                        <input 
+                            type="number" 
+                            id="jarakTempuh" 
+                            name="jarakTempuh"
+                            min="1" 
+                            max="150" 
+                            step="1"
+                            placeholder="Contoh: 25"
+                            required
+                        >
+                        <span class="input-hint">Masukkan rata-rata jarak tempuh harian (1-150 km/hari)</span>
+                    </div>
+
+                    <!-- Umur Kendaraan -->
+                    <div class="form-group">
+                        <label for="umurKendaraan">
+                            📅 Umur Kendaraan
+                        </label>
+                        <input 
+                            type="number" 
+                            id="umurKendaraan" 
+                            name="umurKendaraan"
+                            min="0" 
+                            max="20" 
+                            step="0.5"
+                            placeholder="Contoh: 3.5"
+                            required
+                        >
+                        <span class="input-hint">Masukkan umur kendaraan dalam tahun (0-20 tahun)</span>
+                    </div>
+
+                    <!-- Jenis Kendaraan -->
+                    <div class="form-group">
+                        <label>🚗 Jenis Kendaraan</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input 
+                                    type="radio" 
+                                    id="motor" 
+                                    name="jenisKendaraan" 
+                                    value="motor"
+                                    checked
+                                >
+                                <label for="motor" class="radio-label">
+                                    <span class="icon">🏍️</span>
+                                    <span>Motor</span>
+                                </label>
+                            </div>
+                            <div class="radio-option">
+                                <input 
+                                    type="radio" 
+                                    id="mobil" 
+                                    name="jenisKendaraan" 
+                                    value="mobil"
+                                >
+                                <label for="mobil" class="radio-label">
+                                    <span class="icon">🚙</span>
+                                    <span>Mobil</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn" id="calculateBtn">
+                        🔍 Analisis Sekarang
+                    </button>
+                </form>
+            </div>
+
+            <!-- Result Section -->
+            <div id="resultSection" class="result-section">
+                <!-- Result Header -->
+                <div class="result-header">
+                    <div class="result-icon" id="resultIcon">🔧</div>
+                    <h2 class="result-category" id="resultCategory">Servis Ringan</h2>
+                    <p class="result-score" id="resultScore">Tingkat Servis: 0/100</p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="card">
+                    <h3 class="card-title">Tingkat Kebutuhan Servis</h3>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Ringan</span>
+                            <span id="progressPercentage">0%</span>
+                            <span>Berat</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rekomendasi -->
+                <div class="card">
+                    <h3 class="card-title">Rekomendasi & Estimasi</h3>
+                    
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-card-title">📋 Rekomendasi Servis</div>
+                            <div class="info-card-value" id="rekomendasi">
+                                Cek oli mesin, filter udara, dan tekanan ban
+                            </div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-card-title">⏰ Estimasi Waktu</div>
+                            <div class="info-card-value" id="estimasiWaktu">
+                                3-6 bulan lagi
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-2" style="padding: 1rem; background: rgba(102, 126, 234, 0.1); border-radius: 12px; border-left: 4px solid #667eea;">
+                        <p style="margin: 0; font-size: 0.95rem; line-height: 1.6;">
+                            <strong>💡 Tips:</strong> Hasil analisis ini menggunakan <strong>Fuzzy Logic</strong> yang mempertimbangkan 
+                            kebiasaan pemakaian kendaraan Anda. Untuk hasil terbaik, lakukan servis sesuai rekomendasi 
+                            dan catat kondisi kendaraan secara berkala.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Reset Button -->
+                <button type="button" class="btn" onclick="resetForm()" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    🔄 Analisis Kendaraan Lain
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                Made with ❤️ using <strong>Fuzzy Logic (Mamdani Method)</strong><br>
+                © 2025 SmartService - Sistem Cerdas Penentuan Waktu Servis Kendaraan
+            </p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="fuzzy-logic.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
